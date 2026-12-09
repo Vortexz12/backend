@@ -1,7 +1,9 @@
 package br.com.senaisp.bauru.prjCtrlFinanceiro.security;
 
+import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -18,7 +20,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Profile("dev")
 @EnableWebSecurity
 public class SecurityConfig {
-//	@Value("${app.cors.allowed-origins}")
+    @Value("${app.cors.allowed-origins}")
 	private String allowedOrigins;
 	
     @Bean
@@ -42,7 +44,7 @@ public class SecurityConfig {
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration cors = new CorsConfiguration();
         cors.setAllowedOrigins(
-//        	    Arrays.stream(allowedOrigins.split(","))
+        	    Arrays.stream(allowedOrigins.split(","))
         	        .map(String::trim)
         	        .toList()
         	);
