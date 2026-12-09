@@ -18,7 +18,9 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Profile("dev")
 @EnableWebSecurity
 public class SecurityConfig {
-
+//	@Value("${app.cors.allowed-origins}")
+	private String allowedOrigins;
+	
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http)
             throws Exception {
@@ -39,9 +41,11 @@ public class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration cors = new CorsConfiguration();
-        cors.setAllowedOrigins(List.of(
-            "http://localhost:4200"
-        ));
+        cors.setAllowedOrigins(
+//        	    Arrays.stream(allowedOrigins.split(","))
+        	        .map(String::trim)
+        	        .toList()
+        	);
         cors.setAllowedMethods(List.of(
             "GET", "POST", "PUT", "PATCH",
             "DELETE", "OPTIONS"
